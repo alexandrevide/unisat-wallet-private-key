@@ -1,0 +1,19 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unisat-wallet-private-key"
+version = "1.0.0"
+description = "Offline toolkit for validating mnemonic phrases, keystores and wallet backups"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Unisat Wallet Private Key contributors"}]
+keywords = ["wallet", "recovery", "bip39", "keystore"]
+
+[project.scripts]
+unisat-wallet-private = "unisatwallet.engine:main"
+
+[tool.setuptools]
+package-dir = { "" = "lib" }
+packages = ["unisatwallet"]
