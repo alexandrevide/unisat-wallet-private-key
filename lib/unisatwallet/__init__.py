@@ -6,3 +6,12 @@ from .engine import (
     KeystoreError,
     MnemonicError,
     check_mnemonic,
+    inspect_keystore,
+    normalize_mnemonic,
+    scan_backup,
+)
+
+__all__ = [
+    "BackupReport",
+    "EntryResult",
+    "KeystoreError",
