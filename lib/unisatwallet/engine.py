@@ -12,3 +12,10 @@ import hashlib
 import json
 import re
 import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Iterable, Sequence
+
+WORD_RE = re.compile(r"^[a-z]+$")
+HEX_RE = re.compile(r"^[0-9a-f]+$")
+KEY_FILE_SUFFIXES = (".json", ".txt", ".keystore", ".backup")
