@@ -19,3 +19,10 @@ from typing import Iterable, Sequence
 WORD_RE = re.compile(r"^[a-z]+$")
 HEX_RE = re.compile(r"^[0-9a-f]+$")
 KEY_FILE_SUFFIXES = (".json", ".txt", ".keystore", ".backup")
+MAX_SCAN_BYTES = 2_000_000
+
+
+class MnemonicError(ValueError):
+    """Raised when a mnemonic phrase cannot be normalized."""
+
+
