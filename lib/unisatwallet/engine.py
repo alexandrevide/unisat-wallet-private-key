@@ -26,3 +26,10 @@ class MnemonicError(ValueError):
     """Raised when a mnemonic phrase cannot be normalized."""
 
 
+class KeystoreError(ValueError):
+    """Raised when a keystore document is malformed."""
+
+
+@dataclass(frozen=True)
+class EntryResult:
+    path: str
