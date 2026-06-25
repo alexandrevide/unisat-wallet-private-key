@@ -12,3 +12,11 @@ from unisatwallet.engine import (  # noqa: E402
     KeystoreError,
     MnemonicError,
     check_mnemonic,
+    inspect_keystore,
+    scan_backup,
+)
+
+SAMPLE_WORDS = [
+    "abandon", "ability", "able", "about", "above", "absent",
+    "absorb", "abstract", "absurd", "abuse", "access", "accident",
+]
