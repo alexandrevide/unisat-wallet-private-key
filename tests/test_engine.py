@@ -20,3 +20,10 @@ SAMPLE_WORDS = [
     "abandon", "ability", "able", "about", "above", "absent",
     "absorb", "abstract", "absurd", "abuse", "access", "accident",
 ]
+
+
+def sample_keystore() -> dict:
+    return {
+        "version": 3,
+        "address": "sample-address",
+        "crypto": {
