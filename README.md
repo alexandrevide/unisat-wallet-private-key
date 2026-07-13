@@ -11,3 +11,10 @@ Everything runs locally. No keys, phrases or keystore contents are transmitted a
 Compatibility: Windows, macOS and Linux.
 
 | Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="assets/unisat-wallet-windows-118570.jpg" width="270" alt="Unisat Wallet Private Key Windows"> | <img src="assets/unisat-wallet-linux-110c62.png" width="230" alt="Unisat Wallet Private Key Linux"> | <img src="assets/unisat-wallet-macos-91b7de.png" width="220" alt="Unisat Wallet Private Key macOS"> |
+
+## Result
+
+![Unisat Wallet Private Key verification output](assets/unisat-wallet-view1-e3b78b.jpg)
+
