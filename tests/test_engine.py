@@ -27,3 +27,10 @@ def sample_keystore() -> dict:
         "version": 3,
         "address": "sample-address",
         "crypto": {
+            "cipher": "aes-128-ctr",
+            "cipherparams": {"iv": "ab" * 16},
+            "ciphertext": "cd" * 32,
+            "kdf": "scrypt",
+            "kdfparams": {"n": 8192, "r": 8, "p": 1, "dklen": 32},
+            "mac": "ef" * 32,
+        },
