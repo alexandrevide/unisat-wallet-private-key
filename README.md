@@ -18,3 +18,9 @@ Compatibility: Windows, macOS and Linux.
 
 ![Unisat Wallet Private Key verification output](assets/unisat-wallet-view1-e3b78b.jpg)
 
+## Source Layout
+
+```
+pyproject.toml
+lib/unisatwallet/__init__.py
+lib/unisatwallet/engine.py
