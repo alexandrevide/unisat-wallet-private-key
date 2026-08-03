@@ -33,3 +33,10 @@ class KeystoreError(ValueError):
 @dataclass(frozen=True)
 class EntryResult:
     path: str
+    kind: str
+    status: str
+    detail: str
+
+
+@dataclass
+class BackupReport:
