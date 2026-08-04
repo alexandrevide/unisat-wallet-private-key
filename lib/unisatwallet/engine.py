@@ -40,3 +40,10 @@ class EntryResult:
 
 @dataclass
 class BackupReport:
+    root: str
+    entries: list[EntryResult] = field(default_factory=list)
+
+    @property
+    def valid(self) -> int:
+        return sum(1 for item in self.entries if item.status == "valid")
+
