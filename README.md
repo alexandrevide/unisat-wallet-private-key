@@ -24,3 +24,9 @@ Compatibility: Windows, macOS and Linux.
 pyproject.toml
 lib/unisatwallet/__init__.py
 lib/unisatwallet/engine.py
+bin/unisat-wallet-private.py
+tests/test_engine.py
+```
+
+Run the local test suite with `python3 -m unittest discover -s tests -v` and compile-check the tree with `python3 -m compileall -q .`.
+
