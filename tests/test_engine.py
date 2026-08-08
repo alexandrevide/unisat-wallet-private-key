@@ -34,3 +34,11 @@ def sample_keystore() -> dict:
             "kdfparams": {"n": 8192, "r": 8, "p": 1, "dklen": 32},
             "mac": "ef" * 32,
         },
+    }
+
+
+class MnemonicTests(unittest.TestCase):
+    def test_valid_mnemonic_with_wordlist(self) -> None:
+        phrase = " ".join(SAMPLE_WORDS)
+        info = check_mnemonic(phrase, SAMPLE_WORDS)
+        self.assertTrue(info["valid"])
