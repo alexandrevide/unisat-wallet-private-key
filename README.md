@@ -30,3 +30,10 @@ tests/test_engine.py
 
 Run the local test suite with `python3 -m unittest discover -s tests -v` and compile-check the tree with `python3 -m compileall -q .`.
 
+### What the report contains
+
+- Phrase checks: word count, per-word membership in the reference word list, and checksum status.
+- Keystore checks: JSON shape, required fields, cipher parameters and address derivation if present.
+- Folder scans: a per-file verdict with the reason a file was skipped or flagged.
+
+Reports are written to standard output only. Nothing is uploaded, and no telemetry is collected.
