@@ -47,3 +47,10 @@ class BackupReport:
     def valid(self) -> int:
         return sum(1 for item in self.entries if item.status == "valid")
 
+    @property
+    def invalid(self) -> int:
+        return sum(1 for item in self.entries if item.status == "invalid")
+
+    def to_dict(self) -> dict:
+        return {
+            "root": self.root,
