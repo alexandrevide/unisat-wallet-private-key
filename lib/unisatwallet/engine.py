@@ -54,3 +54,10 @@ class BackupReport:
     def to_dict(self) -> dict:
         return {
             "root": self.root,
+            "valid": self.valid,
+            "invalid": self.invalid,
+            "entries": [item.__dict__ for item in self.entries],
+        }
+
+
+def normalize_mnemonic(phrase: str) -> list[str]:
