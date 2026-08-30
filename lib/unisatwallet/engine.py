@@ -61,3 +61,10 @@ class BackupReport:
 
 
 def normalize_mnemonic(phrase: str) -> list[str]:
+    """Return lower-cased words from a mnemonic phrase."""
+    if not isinstance(phrase, str):
+        raise MnemonicError("mnemonic must be a string")
+    words = phrase.replace("\n", " ").replace("\t", " ").split()
+    if not words:
+        raise MnemonicError("mnemonic is empty")
+    return [word.lower() for word in words]
