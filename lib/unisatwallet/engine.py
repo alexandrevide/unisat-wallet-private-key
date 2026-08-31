@@ -68,3 +68,10 @@ def normalize_mnemonic(phrase: str) -> list[str]:
     if not words:
         raise MnemonicError("mnemonic is empty")
     return [word.lower() for word in words]
+
+
+def check_mnemonic(phrase: str, wordlist: Iterable[str] | None = None) -> dict:
+    """Validate the shape of a mnemonic phrase.
+
+    When ``wordlist`` is supplied every word must appear in it.  Without a
+    wordlist only the structural rules are checked so the caller can supply a
