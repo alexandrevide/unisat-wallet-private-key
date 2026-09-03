@@ -82,3 +82,10 @@ def check_mnemonic(phrase: str, wordlist: Iterable[str] | None = None) -> dict:
         raise MnemonicError("mnemonic length must be 12, 15, 18, 21 or 24 words")
     for index, word in enumerate(words, start=1):
         if not WORD_RE.match(word):
+            raise MnemonicError(f"word {index} contains invalid characters")
+    if wordlist is not None:
+        allowed = {item.strip().lower() for item in wordlist if item.strip()}
+        if not allowed:
+            raise MnemonicError("wordlist is empty")
+        unknown = sorted({word for word in words if word not in allowed})
+        if unknown:
