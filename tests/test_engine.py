@@ -42,3 +42,10 @@ class MnemonicTests(unittest.TestCase):
         phrase = " ".join(SAMPLE_WORDS)
         info = check_mnemonic(phrase, SAMPLE_WORDS)
         self.assertTrue(info["valid"])
+        self.assertEqual(info["words"], 12)
+        self.assertEqual(len(info["fingerprint"]), 16)
+
+    def test_rejects_bad_length_and_unknown_word(self) -> None:
+        with self.assertRaises(MnemonicError):
+            check_mnemonic("abandon ability able")
+        with self.assertRaises(MnemonicError):
