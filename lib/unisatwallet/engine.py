@@ -89,3 +89,10 @@ def check_mnemonic(phrase: str, wordlist: Iterable[str] | None = None) -> dict:
             raise MnemonicError("wordlist is empty")
         unknown = sorted({word for word in words if word not in allowed})
         if unknown:
+            raise MnemonicError("unknown words: " + ", ".join(unknown))
+    joined = " ".join(words)
+    return {
+        "words": len(words),
+        "fingerprint": hashlib.sha256(joined.encode("utf-8")).hexdigest()[:16],
+        "valid": True,
+    }
