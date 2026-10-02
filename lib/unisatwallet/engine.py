@@ -96,3 +96,10 @@ def check_mnemonic(phrase: str, wordlist: Iterable[str] | None = None) -> dict:
         "fingerprint": hashlib.sha256(joined.encode("utf-8")).hexdigest()[:16],
         "valid": True,
     }
+
+
+def _decode_hex(value: str, field_name: str) -> bytes:
+    cleaned = value.strip().lower()
+    if cleaned.startswith("0x"):
+        cleaned = cleaned[2:]
+    if not cleaned or not HEX_RE.match(cleaned) or len(cleaned) % 2:
