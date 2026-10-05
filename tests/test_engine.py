@@ -49,3 +49,10 @@ class MnemonicTests(unittest.TestCase):
         with self.assertRaises(MnemonicError):
             check_mnemonic("abandon ability able")
         with self.assertRaises(MnemonicError):
+            check_mnemonic(" ".join(SAMPLE_WORDS[:-1] + ["zebra"]), SAMPLE_WORDS)
+
+
+class KeystoreTests(unittest.TestCase):
+    def test_inspect_keystore_reports_structure(self) -> None:
+        info = inspect_keystore(json.dumps(sample_keystore()))
+        self.assertEqual(info["version"], 3)
