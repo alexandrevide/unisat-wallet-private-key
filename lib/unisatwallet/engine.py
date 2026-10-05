@@ -103,3 +103,10 @@ def _decode_hex(value: str, field_name: str) -> bytes:
     if cleaned.startswith("0x"):
         cleaned = cleaned[2:]
     if not cleaned or not HEX_RE.match(cleaned) or len(cleaned) % 2:
+        raise KeystoreError(f"{field_name} is not valid hex")
+    return bytes.fromhex(cleaned)
+
+
+def inspect_keystore(document: str | dict) -> dict:
+    """Inspect a keystore document without decrypting it.
+
