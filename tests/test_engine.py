@@ -56,3 +56,10 @@ class KeystoreTests(unittest.TestCase):
     def test_inspect_keystore_reports_structure(self) -> None:
         info = inspect_keystore(json.dumps(sample_keystore()))
         self.assertEqual(info["version"], 3)
+        self.assertEqual(info["kdf"], "scrypt")
+        self.assertEqual(info["iv_bytes"], 16)
+        self.assertTrue(info["address_present"])
+
+    def test_inspect_keystore_rejects_bad_hex(self) -> None:
+        broken = sample_keystore()
+        broken["crypto"]["cipherparams"]["iv"] = "zz"
