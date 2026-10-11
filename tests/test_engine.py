@@ -63,3 +63,10 @@ class KeystoreTests(unittest.TestCase):
     def test_inspect_keystore_rejects_bad_hex(self) -> None:
         broken = sample_keystore()
         broken["crypto"]["cipherparams"]["iv"] = "zz"
+        with self.assertRaises(KeystoreError):
+            inspect_keystore(broken)
+
+
+class ScanTests(unittest.TestCase):
+    def test_scan_backup_counts_valid_and_invalid_entries(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
