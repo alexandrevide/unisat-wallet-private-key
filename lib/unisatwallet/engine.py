@@ -110,3 +110,10 @@ def _decode_hex(value: str, field_name: str) -> bytes:
 def inspect_keystore(document: str | dict) -> dict:
     """Inspect a keystore document without decrypting it.
 
+    Returns structural facts about the keystore so an operator can decide
+    whether a password recovery attempt is worthwhile.
+    """
+    if isinstance(document, str):
+        try:
+            data = json.loads(document)
+        except json.JSONDecodeError as exc:
