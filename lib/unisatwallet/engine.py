@@ -117,3 +117,10 @@ def inspect_keystore(document: str | dict) -> dict:
         try:
             data = json.loads(document)
         except json.JSONDecodeError as exc:
+            raise KeystoreError("keystore is not valid json") from exc
+    elif isinstance(document, dict):
+        data = document
+    else:
+        raise KeystoreError("keystore must be a json object")
+
+    if not isinstance(data, dict):
