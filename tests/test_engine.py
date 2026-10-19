@@ -70,3 +70,11 @@ class KeystoreTests(unittest.TestCase):
 class ScanTests(unittest.TestCase):
     def test_scan_backup_counts_valid_and_invalid_entries(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "phrase.txt").write_text(" ".join(SAMPLE_WORDS), encoding="utf-8")
+            (root / "store.json").write_text(json.dumps(sample_keystore()), encoding="utf-8")
+            (root / "broken.json").write_text("{not json", encoding="utf-8")
+            (root / "ignored.bin").write_text("data", encoding="utf-8")
+
+            report = scan_backup(root)
+            self.assertEqual(report.valid, 2)
