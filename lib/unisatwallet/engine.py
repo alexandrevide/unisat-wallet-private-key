@@ -132,3 +132,10 @@ def inspect_keystore(document: str | dict) -> dict:
 
     crypto = data.get("crypto") or data.get("Crypto")
     if not isinstance(crypto, dict):
+        raise KeystoreError("keystore is missing crypto section")
+
+    cipher = crypto.get("cipher")
+    if not isinstance(cipher, str) or not cipher.strip():
+        raise KeystoreError("keystore is missing cipher name")
+
+    cipher_params = crypto.get("cipherparams")
