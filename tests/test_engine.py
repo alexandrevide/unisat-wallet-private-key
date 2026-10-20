@@ -78,3 +78,10 @@ class ScanTests(unittest.TestCase):
 
             report = scan_backup(root)
             self.assertEqual(report.valid, 2)
+            self.assertEqual(report.invalid, 1)
+            kinds = sorted(item.kind for item in report.entries)
+            self.assertEqual(kinds, ["keystore", "keystore", "mnemonic"])
+
+
+if __name__ == "__main__":
+    unittest.main()
