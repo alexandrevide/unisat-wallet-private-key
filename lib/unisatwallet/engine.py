@@ -124,3 +124,11 @@ def inspect_keystore(document: str | dict) -> dict:
         raise KeystoreError("keystore must be a json object")
 
     if not isinstance(data, dict):
+        raise KeystoreError("keystore must be a json object")
+
+    version = data.get("version")
+    if version not in (1, 3, "1", "3"):
+        raise KeystoreError("unsupported keystore version")
+
+    crypto = data.get("crypto") or data.get("Crypto")
+    if not isinstance(crypto, dict):
