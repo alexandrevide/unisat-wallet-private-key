@@ -146,3 +146,10 @@ def inspect_keystore(document: str | dict) -> dict:
     ciphertext = _decode_hex(str(crypto.get("ciphertext", "")), "ciphertext")
     kdf = str(crypto.get("kdf", "")).lower()
     if kdf not in ("scrypt", "pbkdf2"):
+        raise KeystoreError("unsupported key derivation function")
+
+    kdf_params = crypto.get("kdfparams")
+    if not isinstance(kdf_params, dict):
+        raise KeystoreError("keystore is missing kdf parameters")
+    if kdf == "scrypt":
+        for name in ("n", "r", "p", "dklen"):
