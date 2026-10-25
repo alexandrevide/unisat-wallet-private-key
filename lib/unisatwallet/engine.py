@@ -139,3 +139,10 @@ def inspect_keystore(document: str | dict) -> dict:
         raise KeystoreError("keystore is missing cipher name")
 
     cipher_params = crypto.get("cipherparams")
+    if not isinstance(cipher_params, dict):
+        raise KeystoreError("keystore is missing cipher parameters")
+    iv = _decode_hex(str(cipher_params.get("iv", "")), "iv")
+
+    ciphertext = _decode_hex(str(crypto.get("ciphertext", "")), "ciphertext")
+    kdf = str(crypto.get("kdf", "")).lower()
+    if kdf not in ("scrypt", "pbkdf2"):
