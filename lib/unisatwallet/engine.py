@@ -153,3 +153,10 @@ def inspect_keystore(document: str | dict) -> dict:
         raise KeystoreError("keystore is missing kdf parameters")
     if kdf == "scrypt":
         for name in ("n", "r", "p", "dklen"):
+            if not isinstance(kdf_params.get(name), int):
+                raise KeystoreError(f"scrypt parameter {name} is missing")
+    else:
+        for name in ("c", "dklen"):
+            if not isinstance(kdf_params.get(name), int):
+                raise KeystoreError(f"pbkdf2 parameter {name} is missing")
+        if not kdf_params.get("prf"):
