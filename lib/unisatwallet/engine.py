@@ -160,3 +160,10 @@ def inspect_keystore(document: str | dict) -> dict:
             if not isinstance(kdf_params.get(name), int):
                 raise KeystoreError(f"pbkdf2 parameter {name} is missing")
         if not kdf_params.get("prf"):
+            raise KeystoreError("pbkdf2 parameter prf is missing")
+
+    mac = _decode_hex(str(crypto.get("mac", "")), "mac")
+    return {
+        "version": int(version),
+        "cipher": cipher,
+        "kdf": kdf,
