@@ -167,3 +167,10 @@ def inspect_keystore(document: str | dict) -> dict:
         "version": int(version),
         "cipher": cipher,
         "kdf": kdf,
+        "iv_bytes": len(iv),
+        "ciphertext_bytes": len(ciphertext),
+        "mac_bytes": len(mac),
+        "address_present": isinstance(data.get("address"), str) and bool(data.get("address")),
+    }
+
+
