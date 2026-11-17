@@ -174,3 +174,10 @@ def inspect_keystore(document: str | dict) -> dict:
     }
 
 
+def _classify_text(text: str) -> tuple[str, str]:
+    stripped = text.strip()
+    if not stripped:
+        return "empty", "invalid"
+    if stripped.startswith("{"):
+        try:
+            info = inspect_keystore(stripped)
