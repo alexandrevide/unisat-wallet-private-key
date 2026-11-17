@@ -188,3 +188,10 @@ def _classify_text(text: str) -> tuple[str, str]:
         info = check_mnemonic(stripped)
     except MnemonicError as exc:
         return "mnemonic", f"invalid: {exc}"
+    return "mnemonic", f"valid: {info['words']} words"
+
+
+def scan_backup(root: str | Path) -> BackupReport:
+    """Scan a backup directory for mnemonic phrases and keystores."""
+    base = Path(root)
+    if not base.is_dir():
