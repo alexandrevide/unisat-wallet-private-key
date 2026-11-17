@@ -181,3 +181,10 @@ def _classify_text(text: str) -> tuple[str, str]:
     if stripped.startswith("{"):
         try:
             info = inspect_keystore(stripped)
+        except KeystoreError as exc:
+            return "keystore", f"invalid: {exc}"
+        return "keystore", f"valid: {info['cipher']} / {info['kdf']}"
+    try:
+        info = check_mnemonic(stripped)
+    except MnemonicError as exc:
+        return "mnemonic", f"invalid: {exc}"
