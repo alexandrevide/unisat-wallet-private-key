@@ -195,3 +195,10 @@ def scan_backup(root: str | Path) -> BackupReport:
     """Scan a backup directory for mnemonic phrases and keystores."""
     base = Path(root)
     if not base.is_dir():
+        raise FileNotFoundError(f"backup directory not found: {base}")
+    report = BackupReport(root=str(base))
+    for path in sorted(base.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in KEY_FILE_SUFFIXES:
+            continue
+        if path.stat().st_size > MAX_SCAN_BYTES:
+            report.entries.append(EntryResult(str(path), "skipped", "invalid", "file too large"))
