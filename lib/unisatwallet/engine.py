@@ -202,3 +202,10 @@ def scan_backup(root: str | Path) -> BackupReport:
             continue
         if path.stat().st_size > MAX_SCAN_BYTES:
             report.entries.append(EntryResult(str(path), "skipped", "invalid", "file too large"))
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            report.entries.append(EntryResult(str(path), "unreadable", "invalid", str(exc)))
+            continue
+        kind, detail = _classify_text(text)
