@@ -209,3 +209,10 @@ def scan_backup(root: str | Path) -> BackupReport:
             report.entries.append(EntryResult(str(path), "unreadable", "invalid", str(exc)))
             continue
         kind, detail = _classify_text(text)
+        status = "valid" if detail.startswith("valid") else "invalid"
+        report.entries.append(EntryResult(str(path), kind, status, detail))
+    return report
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
