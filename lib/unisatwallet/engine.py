@@ -216,3 +216,10 @@ def scan_backup(root: str | Path) -> BackupReport:
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
+        prog="unisat-wallet-private",
+        description="Offline validation for wallet phrases, keystores and backups",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    check = sub.add_parser("check-mnemonic", help="validate a mnemonic phrase")
+    check.add_argument("phrase", nargs="+", help="mnemonic words")
