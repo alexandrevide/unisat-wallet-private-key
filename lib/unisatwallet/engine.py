@@ -223,3 +223,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     check = sub.add_parser("check-mnemonic", help="validate a mnemonic phrase")
     check.add_argument("phrase", nargs="+", help="mnemonic words")
+    check.add_argument("--wordlist", help="optional wordlist file, one word per line")
+
+    keystore = sub.add_parser("inspect-keystore", help="inspect a keystore json file")
+    keystore.add_argument("path", help="path to keystore file")
+
+    scan = sub.add_parser("scan", help="scan a backup directory")
+    scan.add_argument("path", help="backup directory")
