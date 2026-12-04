@@ -230,3 +230,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     scan = sub.add_parser("scan", help="scan a backup directory")
     scan.add_argument("path", help="backup directory")
+    scan.add_argument("--json", action="store_true", help="emit json output")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = _build_parser().parse_args(argv)
+    try:
