@@ -237,3 +237,10 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     try:
+        if args.command == "check-mnemonic":
+            wordlist = None
+            if args.wordlist:
+                wordlist = Path(args.wordlist).read_text(encoding="utf-8").splitlines()
+            info = check_mnemonic(" ".join(args.phrase), wordlist)
+            print(json.dumps(info, sort_keys=True))
+            return 0
