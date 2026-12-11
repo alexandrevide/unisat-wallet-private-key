@@ -244,3 +244,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             info = check_mnemonic(" ".join(args.phrase), wordlist)
             print(json.dumps(info, sort_keys=True))
             return 0
+        if args.command == "inspect-keystore":
+            text = Path(args.path).read_text(encoding="utf-8")
+            info = inspect_keystore(text)
+            print(json.dumps(info, sort_keys=True))
+            return 0
+        report = scan_backup(args.path)
+        if args.json:
