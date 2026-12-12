@@ -251,3 +251,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         report = scan_backup(args.path)
         if args.json:
+            print(json.dumps(report.to_dict(), indent=2, sort_keys=True))
+        else:
+            print(f"root: {report.root}")
+            print(f"valid: {report.valid}  invalid: {report.invalid}")
+            for item in report.entries:
+                print(f"{item.status:7} {item.kind:9} {item.path} ({item.detail})")
+        return 0 if report.invalid == 0 else 1
