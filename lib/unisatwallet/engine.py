@@ -258,3 +258,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             for item in report.entries:
                 print(f"{item.status:7} {item.kind:9} {item.path} ({item.detail})")
         return 0 if report.invalid == 0 else 1
+    except (MnemonicError, KeystoreError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
